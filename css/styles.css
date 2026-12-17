@@ -7,11 +7,14 @@
   --graphite-2: #3a3a3a;
   --muted: #5d5a55;
   --line: #dcd6cb;
-  --accent: #a3161b;      /* rojo de marca #e51e23, oscurecido para contraste AA */
-  --accent-dark: #861216;
+  --accent: #AA0508;      /* rojo vino de la cartilla de marca: acento principal sobrio */
+  --brand-red: #E51E23;   /* rojo primario: reservado al logo oficial */
+  --gold: #BEAA85;        /* dorado/arena: solo líneas, reglas y números decorativos */
+  --gold-line: rgba(190, 170, 133, 0.55);
+  --accent-dark: #7E0406;
   --dark: #1d1d1d;
-  --serif: "Cormorant Garamond", "Libre Baskerville", Georgia, "Times New Roman", serif;
-  --sans: "Source Sans 3", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --wrap: 1200px;
   --gutter: clamp(20px, 4vw, 48px);
   --header-h: 76px;
@@ -32,9 +35,9 @@ body {
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
-h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0; letter-spacing: -0.005em; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
 h1 { font-size: clamp(3.1rem, 7vw, 5.75rem); }
-h1 em { font-style: italic; font-weight: 500; }
+h1 em { font-style: normal; font-weight: 700; color: var(--accent); }
 h2 { font-size: clamp(2.25rem, 4.4vw, 3.5rem); }
 h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); }
 h4 { font-size: 1.75rem; }
@@ -102,7 +105,7 @@ section { padding-block: clamp(64px, 9vw, 120px); }
 .hero-grid { display: grid; gap: clamp(32px, 5vw, 72px); align-items: center; }
 .lead { font-size: clamp(1.15rem, 1.5vw, 1.35rem); color: var(--graphite-2); max-width: 34ch; margin-top: 24px; }
 .hero-meta { display: flex; flex-direction: column; gap: 4px; margin: 26px 0 0; padding: 16px 0 0 16px; border-top: 1px solid var(--line); border-left: 0; font-size: 0.98rem; color: var(--muted); max-width: 40ch; position: relative; }
-.hero-meta::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 2px; width: 1px; background: var(--accent); opacity: .55; }
+.hero-meta::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 2px; width: 1px; background: var(--gold); }
 .hero-meta span { display: inline-flex; align-items: center; }
 
 .hero .cta-row { margin-top: 26px; }
@@ -204,7 +207,8 @@ section { padding-block: clamp(64px, 9vw, 120px); }
 .site-footer a { color: #f1ede6; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .site-footer :focus-visible { outline-color: #f1dca6; }
 .footer-grid { display: grid; gap: 36px 32px; grid-template-columns: minmax(0, 1fr); }
-.site-footer a[href^="mailto:"] { overflow-wrap: anywhere; }
+.site-footer a[href^="mailto:"] { overflow-wrap: normal; word-break: normal; white-space: nowrap; }
+@media (max-width: 359px) { .site-footer a[href^="mailto:"] { white-space: normal; overflow-wrap: anywhere; } }
 .footer-brand img { width: 140px; }
 .footer-title { font-family: var(--sans); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #a9a39a; margin-bottom: 14px; }
 .footer-list { list-style: none; margin: 0; padding: 0; }
@@ -262,3 +266,58 @@ section { padding-block: clamp(64px, 9vw, 120px); }
   .schedule-item, .schedule-item + .schedule-item { padding-left: 24px; padding-right: 24px; }
   .schedule-item:first-child { padding-left: 0; }
 }
+
+/* ===== Ronda 3: cartilla de marca GRACIA ===== */
+/* Logo: tamaño mínimo razonable y área de respeto */
+.brand { align-items: center; padding: 6px 12px 6px 0; }
+.brand img { width: 112px; min-width: 96px; height: auto; }
+.brand-sub { margin-left: 6px; padding-left: 16px; border-left: 1px solid var(--gold); }
+.footer-brand img { width: 150px; min-width: 120px; height: auto; }
+
+/* Dorado solo en líneas y reglas sobre fondos claros */
+.steps, .schedule-grid { border-top-color: var(--gold); }
+.subhead { border-bottom-color: var(--gold); }
+.step + .step, .schedule-item + .schedule-item { border-left-color: var(--gold-line); }
+.step, .schedule-item, .expect-list > div, .expect-note, .pastor-lead { border-bottom-color: var(--line); }
+
+/* Numeración 01/02/03: dorado decorativo (aria-hidden) y grande */
+.step-num { color: var(--gold); font-size: 2.4rem; line-height: 1; font-weight: 500; margin-bottom: 12px; }
+
+/* Declaración de fe: sección grafito con detalles dorados */
+.faith { background: var(--dark); color: #e6e1d8; border-bottom: 0; border-top: 1px solid var(--gold-line); }
+.faith h2 { color: #f7f4ee; }
+.faith .eyebrow { color: var(--gold); }
+.faith-head h2::after { content: ""; display: block; width: 56px; height: 1px; background: var(--gold); margin-top: 22px; }
+.faith-text p { color: #e6e1d8; }
+.faith :focus-visible { outline-color: var(--gold); }
+
+/* Detalles dorados en prédicas (fondo oscuro) y pie */
+.sermons .eyebrow.light { color: var(--gold); }
+.social, .footer-bottom { border-top-color: var(--gold-line); }
+.footer-title { color: var(--gold); }
+
+/* ===== Ronda 3: tipografía Plus Jakarta Sans y logo oficial ===== */
+h1 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -0.025em; }
+h3 { letter-spacing: -0.015em; }
+.schedule-name, .schedule-address-main { font-weight: 600; letter-spacing: -0.02em; }
+.schedule-name { font-size: 1.55rem; }
+.schedule-address-main { font-size: clamp(1.45rem, 2vw, 1.8rem); }
+.schedule-time { font-weight: 600; font-size: 2.3rem; letter-spacing: -0.02em; }
+.latest-title { font-weight: 600; font-size: 1.4rem; letter-spacing: -0.015em; }
+.pastor-name { font-weight: 600; font-size: 1.2rem; letter-spacing: -0.015em; }
+.pastor-lead .pastor-name { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 600; }
+.ministry-lead { font-style: normal; font-weight: 500; font-size: 1rem; }
+.faith-text p { font-size: clamp(1.08rem, 1.35vw, 1.22rem); line-height: 1.75; font-weight: 400; }
+.step-num { font-weight: 600; font-size: 2rem; letter-spacing: -0.01em; }
+@media (max-width: 1023px) { .nav a { font-family: var(--sans); font-weight: 500; } }
+
+/* Logo oficial: proporción original 1449:454, tamaño mínimo y área de respeto */
+.brand img { width: 132px; min-width: 112px; height: auto; aspect-ratio: 1449 / 454; }
+.footer-brand .logo-plate { display: inline-block; background: var(--ivory); padding: 18px 24px; }
+.footer-brand img { width: 170px; min-width: 140px; height: auto; aspect-ratio: 1449 / 454; display: block; }
+@media (max-width: 1023px) { .brand img { width: 116px; } }
+.brand { padding: 4px 0; }
+.brand img { width: 140px; }
+@media (max-width: 1023px) { .brand img { width: 120px; } }
+@media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.2fr 1.1fr 1fr 0.9fr 1.6fr; } }
