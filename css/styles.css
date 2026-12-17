@@ -252,3 +252,13 @@ section { padding-block: clamp(64px, 9vw, 120px); }
 .pastor-bio { margin: 10px 0 0; color: var(--graphite-2); font-size: 1rem; line-height: 1.6; }
 @media (min-width: 600px) { .pastors { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .pastors { grid-template-columns: repeat(4, 1fr); } }
+
+/* Ronda 2: evitar cortes de texto en tableta */
+@media (min-width: 820px) and (max-width: 1099px) {
+  .schedule-grid { grid-template-columns: 0.85fr 1.2fr 1.45fr; }
+  .schedule-day { letter-spacing: 0.12em; }
+  .schedule-name { font-size: 1.7rem; white-space: nowrap; }
+  .schedule-address-main { font-size: 1.75rem; }
+  .schedule-item, .schedule-item + .schedule-item { padding-left: 24px; padding-right: 24px; }
+  .schedule-item:first-child { padding-left: 0; }
+}
