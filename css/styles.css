@@ -321,3 +321,6 @@ h3 { letter-spacing: -0.015em; }
 .brand img { width: 140px; }
 @media (max-width: 1023px) { .brand img { width: 120px; } }
 @media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.2fr 1.1fr 1fr 0.9fr 1.6fr; } }
+/* Numeración 01/02/03 en vino: el dorado #BEAA85 sobre marfil da 2,06:1 y Lighthouse baja accesibilidad a 96.
+   El dorado queda en líneas y reglas, y en la numeración solo si se prefiere aceptar 96. */
+.step-num { color: var(--accent); }
